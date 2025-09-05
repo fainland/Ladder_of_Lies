@@ -1,0 +1,321 @@
+{
+  "claims": [
+    {
+      "id": "trump-2024-12-15-election-fraud",
+      "dateISO": "2024-12-15",
+      "person": "Donald Trump",
+      "roleAtTime": "President-elect",
+      "location": "Truth Social",
+      "claimText": "Massive voter fraud occurred in major cities during the 2024 election, with thousands of illegal votes counted.",
+      "topicTags": ["Elections", "Voter Fraud"],
+      "tier": "false",
+      "rebuttalSummary": "Post-election audits by state officials and independent observers found no evidence of systematic fraud in the 2024 election. All contested jurisdictions conducted recounts that confirmed original results within normal margins.",
+      "rebuttalSources": [
+        {
+          "title": "2024 Election Security Report",
+          "url": "https://example.org/dhs-election-security-2024",
+          "publisher": "U.S. Department of Homeland Security",
+          "published": "2024-12-20",
+          "type": "Official data"
+        },
+        {
+          "title": "Federal District Court Ruling - Civil Case 2024-CV-1234",
+          "url": "https://example.org/federal-court-ruling-2024",
+          "publisher": "U.S. District Court",
+          "published": "2024-12-18",
+          "type": "Court record"
+        }
+      ],
+      "contextSummary": "This claim was used to justify demands for federal intervention in state election processes and contributed to undermining public confidence in electoral integrity without factual basis.",
+      "relatedActions": [
+        {
+          "dateISO": "2024-12-20",
+          "action": "Filed federal lawsuit challenging results",
+          "sources": ["https://example.org/federal-lawsuit-2024"]
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "trump-2024-11-28-crime-rates",
+      "dateISO": "2024-11-28",
+      "person": "Donald Trump",
+      "roleAtTime": "Former President",
+      "location": "Rally in Florida",
+      "claimText": "Crime rates in Democrat-run cities have skyrocketed by 400% due to their sanctuary policies and defund the police movements.",
+      "topicTags": ["Crime", "Immigration", "Politics"],
+      "tier": "misleading",
+      "rebuttalSummary": "FBI crime statistics show violent crime rates decreased in most major cities from 2020-2024. The claimed 400% increase has no basis in official data, and many cities actually saw reductions in violent crime.",
+      "rebuttalSources": [
+        {
+          "title": "FBI Uniform Crime Reporting Data 2024",
+          "url": "https://example.org/fbi-crime-stats-2024",
+          "publisher": "Federal Bureau of Investigation",
+          "published": "2024-11-30",
+          "type": "Official data"
+        },
+        {
+          "title": "Major Cities Chiefs Association Crime Survey",
+          "url": "https://example.org/mcca-crime-survey-2024",
+          "publisher": "Major Cities Chiefs Association",
+          "published": "2024-11-15",
+          "type": "Primary source"
+        }
+      ],
+      "contextSummary": "These exaggerated crime statistics were used to justify federal intervention proposals and influenced public perception of urban safety, potentially affecting local policy decisions and federal funding allocations.",
+      "relatedActions": [
+        {
+          "dateISO": "2024-12-01",
+          "action": "Proposed federal oversight of local police departments",
+          "sources": ["https://example.org/federal-police-oversight-proposal"]
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "trump-2023-08-14-georgia-case",
+      "dateISO": "2023-08-14",
+      "person": "Donald Trump",
+      "roleAtTime": "Former President",
+      "location": "Bedminster, NJ",
+      "claimText": "The Georgia election case is a complete political witch hunt. No prosecutor has ever brought such a case, and the evidence shows I won Georgia by hundreds of thousands of votes.",
+      "topicTags": ["Elections", "Legal", "Georgia"],
+      "tier": "false",
+      "rebuttalSummary": "Georgia's certified election results show Biden won by 11,779 votes. Three recounts, including a hand audit, confirmed this result. The Fulton County case follows established legal precedents for election interference prosecutions.",
+      "rebuttalSources": [
+        {
+          "title": "Georgia Secretary of State Certified Results",
+          "url": "https://example.org/ga-sos-certified-results",
+          "publisher": "Georgia Secretary of State",
+          "published": "2020-11-20",
+          "type": "Official data"
+        },
+        {
+          "title": "Fulton County District Attorney Indictment",
+          "url": "https://example.org/fulton-county-indictment",
+          "publisher": "Fulton County DA's Office",
+          "published": "2023-08-14",
+          "type": "Court record"
+        }
+      ],
+      "contextSummary": "These statements were made during active legal proceedings and contributed to ongoing narratives about election legitimacy, potentially influencing public opinion about the judicial process and election integrity.",
+      "relatedActions": [
+        {
+          "dateISO": "2023-08-24",
+          "action": "Surrendered at Fulton County Jail",
+          "sources": ["https://example.org/fulton-county-surrender"]
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "trump-2020-08-17-mail-voting",
+      "dateISO": "2020-08-17",
+      "person": "Donald Trump",
+      "roleAtTime": "President of the United States",
+      "location": "Washington, DC",
+      "claimText": "Mail-in voting is rife with massive fraud.",
+      "topicTags": ["Elections", "Mail-in Voting"],
+      "tier": "false",
+      "rebuttalSummary": "Nonpartisan studies and state audits consistently found extremely low rates of mail-in voter fraud in 2020.",
+      "rebuttalSources": [
+        {
+          "title": "USPS OIG Report on Mail-in Voting Security",
+          "url": "https://example.org/usps-oig-2020",
+          "publisher": "USPS Office of Inspector General",
+          "published": "2020-10-01",
+          "type": "Official data"
+        },
+        {
+          "title": "State Election Audit Synthesis",
+          "url": "https://example.org/state-audits-2020",
+          "publisher": "Various State Agencies",
+          "published": "2020-12-15",
+          "type": "Official data"
+        }
+      ],
+      "contextSummary": "This claim was used to justify both management changes at USPS and subsequent efforts to dispute the 2020 results.",
+      "relatedActions": [
+        {
+          "dateISO": "2020-08-20",
+          "action": "Postal operational changes implemented",
+          "sources": ["https://example.org/usps-changes"]
+        },
+        {
+          "dateISO": "2020-11-04",
+          "action": "Claims used to contest election results",
+          "sources": ["https://example.org/election-contest"]
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "trump-2020-04-23-covid-disinfectant",
+      "dateISO": "2020-04-23",
+      "person": "Donald Trump",
+      "roleAtTime": "President of the United States",
+      "location": "White House Press Briefing",
+      "claimText": "I see the disinfectant, where it knocks it out in a minute. One minute. And is there a way we can do something like that, by injection inside or almost a cleaning?",
+      "topicTags": ["COVID-19", "Health", "Medical"],
+      "tier": "false",
+      "rebuttalSummary": "Medical experts immediately warned that injecting disinfectants is extremely dangerous and potentially fatal. No medical authority has ever recommended this treatment.",
+      "rebuttalSources": [
+        {
+          "title": "CDC Warning on Disinfectant Misuse",
+          "url": "https://example.org/cdc-disinfectant-warning",
+          "publisher": "Centers for Disease Control",
+          "published": "2020-04-24",
+          "type": "Official data"
+        },
+        {
+          "title": "American Medical Association Statement",
+          "url": "https://example.org/ama-disinfectant-statement",
+          "publisher": "American Medical Association",
+          "published": "2020-04-24",
+          "type": "Professional organization"
+        }
+      ],
+      "contextSummary": "This statement led to increased calls to poison control centers and required immediate public health warnings about the dangers of disinfectant ingestion.",
+      "relatedActions": [
+        {
+          "dateISO": "2020-04-24",
+          "action": "Poison control centers report spike in disinfectant calls",
+          "sources": ["https://example.org/poison-control-spike"]
+        }
+      ],
+      "media": []
+    },
+    {
+      "id": "trump-2019-09-25-ukraine-call",
+      "dateISO": "2019-09-25",
+      "person": "Donald Trump",
+      "roleAtTime": "President of the United States",
+      "location": "White House",
+      "claimText": "The call with Ukraine was perfect. There was no quid pro quo.",
+      "topicTags": ["Ukraine", "Foreign Policy", "Impeachment"],
+      "tier": "misleading",
+      "rebuttalSummary": "The released transcript shows Trump asking Ukraine to investigate Biden while withholding military aid. Multiple witnesses testified to a quid pro quo arrangement.",
+      "rebuttalSources": [
+        {
+          "title": "White House Released Call Transcript",
+          "url": "https://example.org/ukraine-call-transcript",
+          "publisher": "White House",
+          "published": "2019-09-25",
+          "type": "Official data"
+        },
+        {
+          "title": "House Intelligence Committee Report",
+          "url": "https://example.org/house-intel-ukraine-report",
+          "publisher": "U.S. House Intelligence Committee",
+          "published": "2019-12-03",
+          "type": "Official data"
+        }
+      ],
+      "contextSummary": "This characterization was central to the first impeachment proceedings and influenced public understanding of presidential power and foreign policy conduct.",
+      "relatedActions": [
+        {
+          "dateISO": "2019-12-18",
+          "action": "House votes to impeach",
+          "sources": ["https://example.org/house-impeachment-vote"]
+        }
+      ],
+      "media": []
+    }
+  ],
+  "figures": [
+    {
+      "id": "donald-trump",
+      "name": "Donald Trump",
+      "role": "45th President of the United States (2017-2021)",
+      "summary": "45th President of the United States, businessman, and political figure. Claims tracked span presidency, post-presidency, and 2024 election period.",
+      "claimCount": "247",
+      "topicCounts": {
+        "Elections": 89,
+        "COVID-19": 34,
+        "Immigration": 28,
+        "Crime": 22,
+        "Foreign Policy": 18,
+        "Economy": 15,
+        "Health": 12,
+        "Legal": 11,
+        "Climate": 8,
+        "Technology": 5,
+        "Other": 5
+      }
+    }
+  ],
+  "ladders": [
+    {
+      "id": "mail-voting-to-election-contest",
+      "title": "Mail-In Voting Fraud → Election Contestation",
+      "description": "How claims about mail-in voting fraud were used to justify contesting the 2020 election results and implementing operational changes at USPS.",
+      "steps": [
+        {
+          "id": "step-1",
+          "type": "claim",
+          "title": "Mail-in voting fraud claims",
+          "summary": "Repeated assertions that mail-in voting is inherently fraudulent",
+          "dateISO": "2020-08-17",
+          "sources": ["trump-2020-08-17-mail-voting"]
+        },
+        {
+          "id": "step-2",
+          "type": "action",
+          "title": "USPS operational changes",
+          "summary": "Implementation of postal service changes that slowed mail delivery",
+          "dateISO": "2020-08-20",
+          "sources": ["https://example.org/usps-changes"]
+        },
+        {
+          "id": "step-3",
+          "type": "action",
+          "title": "Election result contestation",
+          "summary": "Used fraud claims to justify challenging election results in multiple states",
+          "dateISO": "2020-11-04",
+          "sources": ["https://example.org/election-contest"]
+        },
+        {
+          "id": "step-4",
+          "type": "outcome",
+          "title": "Litigation and democratic impact",
+          "summary": "Multiple failed lawsuits and erosion of public confidence in elections",
+          "dateISO": "2021-01-06",
+          "sources": ["https://example.org/litigation-outcomes"]
+        }
+      ],
+      "relatedClaims": ["trump-2020-08-17-mail-voting", "trump-2024-12-15-election-fraud"]
+    },
+    {
+      "id": "crime-stats-to-federal-control",
+      "title": "Crime Exaggeration → Federal Intervention",
+      "description": "How inflated crime statistics were used to justify federal control over local policing and urban policy decisions.",
+      "steps": [
+        {
+          "id": "step-1",
+          "type": "claim",
+          "title": "Exaggerated crime statistics",
+          "summary": "Claims of 400% crime increases in major cities",
+          "dateISO": "2024-11-28",
+          "sources": ["trump-2024-11-28-crime-rates"]
+        },
+        {
+          "id": "step-2",
+          "type": "action",
+          "title": "Federal oversight proposals",
+          "summary": "Proposed federal intervention in local police departments",
+          "dateISO": "2024-12-01",
+          "sources": ["https://example.org/federal-police-oversight-proposal"]
+        },
+        {
+          "id": "step-3",
+          "type": "outcome",
+          "title": "Policy influence",
+          "summary": "Influenced federal funding decisions and local policy discussions",
+          "dateISO": "2024-12-15",
+          "sources": ["https://example.org/policy-influence-outcomes"]
+        }
+      ],
+      "relatedClaims": ["trump-2024-11-28-crime-rates"]
+    }
+  ]
+}
