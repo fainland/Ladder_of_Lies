@@ -11,6 +11,7 @@ import { getPersonInitials } from "@/lib/format";
 import { useClaims } from "@/hooks/useClaims";
 import seedData from "@/data/seed.json";
 import type { Figure } from "@/lib/types";
+import { SEO } from "@/components/SEO";
 
 export default function Figures() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -34,7 +35,12 @@ export default function Figures() {
   if (isLoading) return <LoadingState />;
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO 
+        title="Figures" 
+        description="Browse public figures and their fact-checked claims. View detailed profiles, claim statistics, and verification records for politicians, officials, and other high-authority figures." 
+      />
+      <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="border-b border-border bg-gradient-to-br from-background to-muted/30">
         <div className="container mx-auto max-w-screen-2xl px-4 py-16">
@@ -196,5 +202,6 @@ export default function Figures() {
         )}
       </div>
     </div>
+    </>
   );
 }

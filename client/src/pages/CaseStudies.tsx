@@ -7,13 +7,19 @@ import { LadderChain } from "@/components/LadderChain";
 import { formatDate } from "@/lib/format";
 import seedData from "@/data/seed.json";
 import type { Ladder } from "@/lib/types";
+import { SEO } from "@/components/SEO";
 
 export default function CaseStudies() {
   const ladders = seedData.ladders as Ladder[];
   const featuredLadder = ladders[0]; // First ladder as featured
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO 
+        title="Case Studies" 
+        description="Explore thematic chains showing how false claims were used to justify subsequent actions and policy decisions. Each ladder traces the progression from misinformation to real-world consequences." 
+      />
+      <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="border-b border-border bg-gradient-to-br from-background to-muted/30">
         <div className="container mx-auto max-w-screen-2xl px-4 py-16">
@@ -191,5 +197,6 @@ export default function CaseStudies() {
         </section>
       </div>
     </div>
+    </>
   );
 }

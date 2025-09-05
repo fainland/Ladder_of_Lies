@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/EmptyState";
+import { SEO } from "@/components/SEO";
 
 interface GlossaryTerm {
   term: string;
@@ -120,7 +121,12 @@ export default function Glossary() {
   });
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO 
+        title="Glossary" 
+        description="Definitions of key terms, legal frameworks, and concepts in political discourse. Authoritative explanations with sources for election law, constitutional principles, and more." 
+      />
+      <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="border-b border-border bg-gradient-to-br from-background to-muted/30">
         <div className="container mx-auto max-w-screen-2xl px-4 py-16">
@@ -294,5 +300,6 @@ export default function Glossary() {
         </section>
       </div>
     </div>
+    </>
   );
 }

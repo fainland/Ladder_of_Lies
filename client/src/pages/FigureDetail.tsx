@@ -12,6 +12,7 @@ import { useClaims } from "@/hooks/useClaims";
 import { useState } from "react";
 import seedData from "@/data/seed.json";
 import type { Figure } from "@/lib/types";
+import { SEO } from "@/components/SEO";
 
 export default function FigureDetail() {
   const { slug } = useParams();
@@ -61,7 +62,12 @@ export default function FigureDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO 
+        title={figure.name} 
+        description={`View ${figure.name}'s claim history and fact-check record. ${figure.role} - ${totalClaims} claims tracked with detailed rebuttals and sources.`} 
+      />
+      <div className="min-h-screen bg-background">
       {/* Navigation */}
       <div className="border-b border-border bg-card">
         <div className="container mx-auto max-w-screen-2xl px-4 py-4">
@@ -310,5 +316,6 @@ export default function FigureDetail() {
         </div>
       </div>
     </div>
+    </>
   );
 }

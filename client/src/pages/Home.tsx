@@ -14,6 +14,7 @@ import { formatYear } from "@/lib/format";
 import { calculateDatasetStats, hasData, formatCount } from "@/lib/stats";
 import type { FilterState } from "@/lib/types";
 import seedData from "@/data/seed.json";
+import { SEO } from "@/components/SEO";
 
 export default function Home() {
   const isMobile = useIsMobile();
@@ -113,7 +114,9 @@ export default function Home() {
   if (error) return <ErrorState onRetry={() => window.location.reload()} />;
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO title="Home" description="Track false claims and the policy ladders they enabled. A comprehensive database of verifiably false public claims by high-authority figures." />
+      <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-br from-background to-muted">
         <div className="container mx-auto max-w-screen-2xl px-4 py-16 md:py-24">
@@ -271,5 +274,6 @@ export default function Home() {
         claimId={selectedSourceClaimId || ""}
       />
     </div>
+    </>
   );
 }

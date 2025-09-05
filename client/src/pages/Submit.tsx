@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { SEO } from "@/components/SEO";
 
 const submitSchema = z.object({
   claimText: z.string().min(10, "Claim text must be at least 10 characters"),
@@ -92,7 +93,12 @@ export default function Submit() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO 
+        title="Submit a Tip" 
+        description="Report false or misleading claims by public figures. Secure tip submission form for fact-checking leads with evidence and sources." 
+      />
+      <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="border-b border-border bg-gradient-to-br from-background to-muted/30">
         <div className="container mx-auto max-w-screen-2xl px-4 py-16">
@@ -434,5 +440,6 @@ export default function Submit() {
         </div>
       </div>
     </div>
+    </>
   );
 }

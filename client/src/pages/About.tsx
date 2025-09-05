@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
+import { SEO } from "@/components/SEO";
 
 const faqItems = [
   {
@@ -32,7 +33,12 @@ export default function About() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO 
+        title="About" 
+        description="Learn about our methodology, verification process, and mission to track false claims and their real-world consequences. Non-partisan fact-checking with transparent sources." 
+      />
+      <div className="min-h-screen bg-background">
       {/* Hero Section */}
       <section className="border-b border-border bg-gradient-to-br from-background to-muted/30">
         <div className="container mx-auto max-w-screen-2xl px-4 py-16">
@@ -327,5 +333,6 @@ export default function About() {
         </section>
       </div>
     </div>
+    </>
   );
 }

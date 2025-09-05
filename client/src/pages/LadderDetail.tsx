@@ -13,6 +13,7 @@ import { useClaims } from "@/hooks/useClaims";
 import { useState } from "react";
 import seedData from "@/data/seed.json";
 import type { Ladder } from "@/lib/types";
+import { SEO } from "@/components/SEO";
 
 export default function LadderDetail() {
   const { slug } = useParams();
@@ -79,7 +80,12 @@ export default function LadderDetail() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <>
+      <SEO 
+        title={ladder.title} 
+        description={`Case study: ${ladder.description.slice(0, 120)}...`} 
+      />
+      <div className="min-h-screen bg-background">
       {/* Navigation */}
       <div className="border-b border-border bg-card">
         <div className="container mx-auto max-w-screen-2xl px-4 py-4">
@@ -293,5 +299,6 @@ export default function LadderDetail() {
         </div>
       </div>
     </div>
+    </>
   );
 }
