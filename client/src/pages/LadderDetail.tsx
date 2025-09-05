@@ -19,7 +19,7 @@ export default function LadderDetail() {
   const { slug } = useParams();
   const [selectedSourceClaimId, setSelectedSourceClaimId] = useState<string | null>(null);
   
-  const ladders = seedData.ladders as Ladder[];
+  const ladders = seedData.ladders.map(ladder => ({...ladder, createdAt: null})) as Ladder[];
   const ladder = ladders.find(l => createSlug(l.title) === slug);
   
   const { claims } = useClaims();

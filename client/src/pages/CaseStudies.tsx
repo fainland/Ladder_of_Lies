@@ -10,7 +10,7 @@ import type { Ladder } from "@/lib/types";
 import { SEO } from "@/components/SEO";
 
 export default function CaseStudies() {
-  const ladders = seedData.ladders as Ladder[];
+  const ladders = seedData.ladders.map(ladder => ({...ladder, createdAt: null})) as Ladder[];
   const featuredLadder = ladders[0]; // First ladder as featured
 
   return (

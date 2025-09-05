@@ -4,8 +4,32 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatDate } from "@/lib/format";
 import type { SourceModalProps } from "@/lib/types";
+import { useEffect, useRef } from "react";
 
 export function SourceModal({ isOpen, onClose, sources, claimId }: SourceModalProps) {
+  const firstSourceRef = useRef<HTMLAnchorElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Handle keyboard shortcuts
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'Enter' && firstSourceRef.current) {
+        firstSourceRef.current.click();
+      }
+    };
+
+    // Focus close button when modal opens
+    if (closeButtonRef.current) {
+      closeButtonRef.current.focus();
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
   const getSourceTypeIcon = (type: string) => {
     switch (type.toLowerCase()) {
       case "official data":
@@ -41,10 +65,12 @@ export function SourceModal({ isOpen, onClose, sources, claimId }: SourceModalPr
           <DialogTitle className="flex items-center justify-between">
             <span>Sources & Citations</span>
             <Button
+              ref={closeButtonRef}
               variant="ghost"
               size="icon"
               onClick={onClose}
               data-testid="source-modal-close"
+              aria-label="Close source modal"
             >
               <X className="w-5 h-5" />
             </Button>
@@ -83,6 +109,7 @@ export function SourceModal({ isOpen, onClose, sources, claimId }: SourceModalPr
                   data-testid={`source-link-${index}`}
                 >
                   <a
+                    ref={index === 0 ? firstSourceRef : undefined}
                     href={source.url}
                     target="_blank"
                     rel="noopener noreferrer"

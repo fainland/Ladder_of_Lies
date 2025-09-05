@@ -32,18 +32,28 @@ export default function Home() {
     sortBy: "newest",
   });
 
-  // Update filters from URL parameters
+  // Update filters from URL parameters and sync back to URL
   useEffect(() => {
     const handleLocationChange = () => {
       const params = new URLSearchParams(window.location.search);
       const searchParam = params.get('search') || '';
+      const topicsParam = params.get('topics')?.split(',').filter(Boolean) || [];
+      const personParam = params.get('person') || '';
+      const timeRangeParam = params.get('timeRange') || 'all';
+      const sortByParam = params.get('sortBy') || 'newest';
       
       setFilters(prev => {
-        if (prev.search !== searchParam) {
-          return {
-            ...prev,
-            search: searchParam
-          };
+        const newFilters = {
+          search: searchParam,
+          topics: topicsParam,
+          person: personParam,
+          timeRange: timeRangeParam,
+          sortBy: sortByParam,
+        };
+        
+        // Only update if something actually changed
+        if (JSON.stringify(prev) !== JSON.stringify(newFilters)) {
+          return newFilters;
         }
         return prev;
       });
@@ -65,6 +75,21 @@ export default function Home() {
       window.removeEventListener('urlChanged', handleCustomUrlChange as EventListener);
     };
   }, [location]);
+
+  // Sync filter changes back to URL
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (filters.search) params.set('search', filters.search);
+    if (filters.topics.length > 0) params.set('topics', filters.topics.join(','));
+    if (filters.person) params.set('person', filters.person);
+    if (filters.timeRange !== 'all') params.set('timeRange', filters.timeRange);
+    if (filters.sortBy !== 'newest') params.set('sortBy', filters.sortBy);
+    
+    const newUrl = `/${params.toString() ? '?' + params.toString() : ''}`;
+    if (window.location.pathname + window.location.search !== newUrl) {
+      window.history.replaceState({}, '', newUrl);
+    }
+  }, [filters]);
 
   // Convert FilterState to ClaimFilters format
   const claimFilters = {
