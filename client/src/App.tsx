@@ -1,4 +1,5 @@
 import { Switch, Route } from "wouter";
+import { lazy, Suspense } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
@@ -8,30 +9,34 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import Home from "@/pages/Home";
-import CaseStudies from "@/pages/CaseStudies";
-import Figures from "@/pages/Figures";
-import About from "@/pages/About";
-import Glossary from "@/pages/Glossary";
-import Submit from "@/pages/Submit";
-import ClaimDetail from "@/pages/ClaimDetail";
-import FigureDetail from "@/pages/FigureDetail";
-import LadderDetail from "@/pages/LadderDetail";
-import NotFound from "@/pages/not-found";
+
+// Lazy-loaded components for code splitting
+const CaseStudies = lazy(() => import("@/pages/CaseStudies"));
+const Figures = lazy(() => import("@/pages/Figures"));
+const About = lazy(() => import("@/pages/About"));
+const Glossary = lazy(() => import("@/pages/Glossary"));
+const Submit = lazy(() => import("@/pages/Submit"));
+const ClaimDetail = lazy(() => import("@/pages/ClaimDetail"));
+const FigureDetail = lazy(() => import("@/pages/FigureDetail"));
+const LadderDetail = lazy(() => import("@/pages/LadderDetail"));
+const NotFound = lazy(() => import("@/pages/not-found"));
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/case-studies" component={CaseStudies} />
-      <Route path="/figures" component={Figures} />
-      <Route path="/figures/:slug" component={FigureDetail} />
-      <Route path="/about" component={About} />
-      <Route path="/glossary" component={Glossary} />
-      <Route path="/submit" component={Submit} />
-      <Route path="/claim/:slug" component={ClaimDetail} />
-      <Route path="/ladder/:slug" component={LadderDetail} />
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
+      <Suspense fallback={<div className="p-6">Loading…</div>}>
+        <Route path="/case-studies" component={CaseStudies} />
+        <Route path="/figures" component={Figures} />
+        <Route path="/figures/:slug" component={FigureDetail} />
+        <Route path="/about" component={About} />
+        <Route path="/glossary" component={Glossary} />
+        <Route path="/submit" component={Submit} />
+        <Route path="/claim/:slug" component={ClaimDetail} />
+        <Route path="/ladder/:slug" component={LadderDetail} />
+        {/* Fallback to 404 */}
+        <Route component={NotFound} />
+      </Suspense>
     </Switch>
   );
 }
