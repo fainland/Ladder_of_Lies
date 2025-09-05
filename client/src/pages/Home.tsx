@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowRight, TrendingUp } from "lucide-react";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,11 +11,13 @@ import { FilterBar } from "@/components/FilterBar";
 import { SourceModal } from "@/components/SourceModal";
 import { NoClaimsFound, LoadingState, ErrorState } from "@/components/EmptyState";
 import { formatYear } from "@/lib/format";
+import { calculateDatasetStats, hasData, formatCount } from "@/lib/stats";
 import type { FilterState } from "@/lib/types";
 import seedData from "@/data/seed.json";
 
 export default function Home() {
   const isMobile = useIsMobile();
+  const [location] = useLocation();
   const [selectedSourceClaimId, setSelectedSourceClaimId] = useState<string | null>(null);
   
   // Initialize filters
@@ -26,6 +29,40 @@ export default function Home() {
     sortBy: "newest",
   });
 
+  // Update filters from URL parameters
+  useEffect(() => {
+    const handleLocationChange = () => {
+      const params = new URLSearchParams(window.location.search);
+      const searchParam = params.get('search') || '';
+      
+      setFilters(prev => {
+        if (prev.search !== searchParam) {
+          return {
+            ...prev,
+            search: searchParam
+          };
+        }
+        return prev;
+      });
+    };
+
+    const handleCustomUrlChange = (event: CustomEvent) => {
+      handleLocationChange();
+    };
+
+    // Run immediately on mount and location changes
+    handleLocationChange();
+    
+    // Listen to multiple URL change events
+    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('urlChanged', handleCustomUrlChange as EventListener);
+    
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('urlChanged', handleCustomUrlChange as EventListener);
+    };
+  }, [location]);
+
   // Convert FilterState to ClaimFilters format
   const claimFilters = {
     search: filters.search || undefined,
@@ -36,6 +73,7 @@ export default function Home() {
   const {
     claims,
     claimsByYear,
+    allClaims,
     isLoading,
     error,
     availableTopics,
@@ -43,6 +81,9 @@ export default function Home() {
     totalCount,
     totalAllClaims,
   } = useClaims(claimFilters);
+
+  // Calculate dynamic statistics
+  const datasetStats = calculateDatasetStats(allClaims, seedData.figures as any[], seedData.ladders as any[]);
 
   const handleOpenSourceModal = (claimId: string) => {
     setSelectedSourceClaimId(claimId);
@@ -141,13 +182,13 @@ export default function Home() {
                     <div className="grid grid-cols-2 gap-4 text-center">
                       <div>
                         <div className="text-2xl font-bold text-primary" data-testid="total-claims-stat">
-                          {totalAllClaims}
+                          {hasData(allClaims, seedData.figures as any[], seedData.ladders as any[]) ? formatCount(datasetStats.totalClaims) : '0'}
                         </div>
                         <div className="text-xs text-muted-foreground">Claims Tracked</div>
                       </div>
                       <div>
                         <div className="text-2xl font-bold text-primary" data-testid="total-ladders-stat">
-                          {seedData.ladders.length}
+                          {hasData(allClaims, seedData.figures as any[], seedData.ladders as any[]) ? formatCount(datasetStats.totalLadders) : '0'}
                         </div>
                         <div className="text-xs text-muted-foreground">Ladders Mapped</div>
                       </div>

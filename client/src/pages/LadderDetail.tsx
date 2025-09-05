@@ -8,6 +8,7 @@ import { LadderChain } from "@/components/LadderChain";
 import { ClaimCard } from "@/components/ClaimCard";
 import { EmptyState } from "@/components/EmptyState";
 import { createSlug, formatDate } from "@/lib/format";
+import { calculateLadderTimeSpan } from "@/lib/stats";
 import { useClaims } from "@/hooks/useClaims";
 import { useState } from "react";
 import seedData from "@/data/seed.json";
@@ -39,7 +40,7 @@ export default function LadderDetail() {
 
   // Get related claims
   const relatedClaims = claims.filter(claim => 
-    ladder.relatedClaims.includes(claim.id)
+    ladder.relatedClaims && ladder.relatedClaims.includes(claim.id)
   );
 
   const handleShare = async () => {
@@ -221,16 +222,12 @@ export default function LadderDetail() {
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-muted-foreground">Related Claims</span>
-                  <span className="font-medium">{ladder.relatedClaims.length}</span>
+                  <span className="font-medium">{ladder.relatedClaims?.length || 0}</span>
                 </div>
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-muted-foreground">Time Span</span>
                   <span className="font-medium">
-                    {ladder.steps.length > 1 ? 
-                      `${Math.ceil((new Date(ladder.steps[ladder.steps.length - 1].dateISO).getTime() - 
-                                   new Date(ladder.steps[0].dateISO).getTime()) / (1000 * 60 * 60 * 24))} days` : 
-                      '1 day'
-                    }
+                    {calculateLadderTimeSpan(ladder).displayText}
                   </span>
                 </div>
               </CardContent>

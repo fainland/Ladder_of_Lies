@@ -7,6 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ClaimCard } from "@/components/ClaimCard";
 import { EmptyState, LoadingState } from "@/components/EmptyState";
 import { getPersonInitials, createSlug, formatDate } from "@/lib/format";
+import { calculateFigureStats, formatCount } from "@/lib/stats";
 import { useClaims } from "@/hooks/useClaims";
 import { useState } from "react";
 import seedData from "@/data/seed.json";
@@ -16,7 +17,7 @@ export default function FigureDetail() {
   const { slug } = useParams();
   const [selectedSourceClaimId, setSelectedSourceClaimId] = useState<string | null>(null);
   
-  const figures = seedData.figures as Figure[];
+  const figures = seedData.figures.map(figure => ({...figure, createdAt: null})) as Figure[];
   const figure = figures.find(f => createSlug(f.name) === slug);
   
   const { claims, isLoading, error } = useClaims(
@@ -41,11 +42,10 @@ export default function FigureDetail() {
     );
   }
 
-  const topTopics = Object.entries(figure.topicCounts || {})
-    .sort(([, a], [, b]) => b - a)
-    .slice(0, 10);
-
-  const totalClaims = parseInt(figure.claimCount || "0");
+  // Calculate dynamic figure statistics
+  const figureStats = calculateFigureStats(figure.name, claims);
+  const topTopics = figureStats.topicDistribution.slice(0, 10);
+  const totalClaims = figureStats.totalClaims;
   const claimsByYear = claims.reduce((acc, claim) => {
     const year = new Date(claim.dateISO).getFullYear();
     acc[year] = (acc[year] || 0) + 1;
@@ -103,7 +103,7 @@ export default function FigureDetail() {
                 <Card>
                   <CardContent className="p-4 text-center">
                     <div className="text-3xl font-bold text-primary" data-testid="figure-total-claims">
-                      {totalClaims}
+                      {totalClaims > 0 ? formatCount(totalClaims) : '0'}
                     </div>
                     <div className="text-sm text-muted-foreground">Claims Tracked</div>
                   </CardContent>
@@ -112,7 +112,7 @@ export default function FigureDetail() {
                 <Card>
                   <CardContent className="p-4 text-center">
                     <div className="text-3xl font-bold text-primary" data-testid="figure-topic-areas">
-                      {Object.keys(figure.topicCounts || {}).length}
+                      {figureStats.topicDistribution.length > 0 ? figureStats.topicDistribution.length : '0'}
                     </div>
                     <div className="text-sm text-muted-foreground">Topic Areas</div>
                   </CardContent>
@@ -184,24 +184,24 @@ export default function FigureDetail() {
                 />
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {topTopics.map(([topic, count]) => (
-                    <Card key={topic} data-testid={`figure-topic-${topic.toLowerCase().replace(/\s+/g, '-')}`}>
+                  {topTopics.map((topicStat) => (
+                    <Card key={topicStat.topic} data-testid={`figure-topic-${topicStat.topic.toLowerCase().replace(/\s+/g, '-')}`}>
                       <CardHeader className="pb-3">
                         <div className="flex items-center justify-between">
-                          <CardTitle className="text-lg">{topic}</CardTitle>
-                          <Badge variant="secondary">{count}</Badge>
+                          <CardTitle className="text-lg">{topicStat.topic}</CardTitle>
+                          <Badge variant="secondary">{topicStat.count}</Badge>
                         </div>
                       </CardHeader>
                       <CardContent>
                         <div className="space-y-2">
                           <div className="flex justify-between text-sm">
                             <span>Percentage of Claims</span>
-                            <span>{Math.round((count / totalClaims) * 100)}%</span>
+                            <span>{topicStat.percentage}%</span>
                           </div>
                           <div className="w-full bg-muted rounded-full h-2">
                             <div
                               className="bg-primary rounded-full h-2 transition-all"
-                              style={{ width: `${(count / totalClaims) * 100}%` }}
+                              style={{ width: `${topicStat.percentage}%` }}
                             />
                           </div>
                         </div>

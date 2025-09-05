@@ -200,13 +200,13 @@ export default function ClaimDetail() {
               </section>
 
               {/* Related Actions */}
-              {claim.relatedActions.length > 0 && (
+              {claim.relatedActions && claim.relatedActions.length > 0 && (
                 <>
                   <Separator />
                   <section>
                     <h3 className="font-headline font-semibold text-xl mb-4">Related Actions</h3>
                     <div className="space-y-4">
-                      {claim.relatedActions.map((action, index) => (
+                      {claim.relatedActions && claim.relatedActions.map((action, index) => (
                         <Card key={index} data-testid={`claim-detail-action-${index}`}>
                           <CardContent className="p-4">
                             <div className="flex items-start justify-between">

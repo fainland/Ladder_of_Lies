@@ -2,15 +2,19 @@ import { User, TrendingUp, BarChart3 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import { createSlug } from "@/lib/format";
 import { getPersonInitials } from "@/lib/format";
+import { calculateFigureStats, formatCount } from "@/lib/stats";
+import { useClaims } from "@/hooks/useClaims";
 import type { PersonSummaryProps } from "@/lib/types";
 
 export function PersonSummary({ figure, recentClaims = [] }: PersonSummaryProps) {
-  const topTopics = Object.entries(figure.topicCounts || {})
-    .sort(([, a], [, b]) => b - a)
-    .slice(0, 5);
-
-  const totalClaims = parseInt(figure.claimCount || "0");
+  const { allClaims } = useClaims();
+  const figureStats = calculateFigureStats(figure.name, allClaims || []);
+  
+  const topTopics = figureStats.topicDistribution.slice(0, 5);
+  const totalClaims = figureStats.totalClaims;
 
   return (
     <Card className="w-full" data-testid={`person-summary-${figure.id}`}>
@@ -40,21 +44,21 @@ export function PersonSummary({ figure, recentClaims = [] }: PersonSummaryProps)
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="text-center p-4 bg-muted/30 rounded-lg">
             <div className="text-2xl font-bold text-primary" data-testid={`person-claim-count-${figure.id}`}>
-              {totalClaims}
+              {totalClaims > 0 ? formatCount(totalClaims) : '0'}
             </div>
             <div className="text-xs text-muted-foreground">Claims Tracked</div>
           </div>
           
           <div className="text-center p-4 bg-muted/30 rounded-lg">
             <div className="text-2xl font-bold text-primary" data-testid={`person-topic-count-${figure.id}`}>
-              {Object.keys(figure.topicCounts || {}).length}
+              {figureStats.topicDistribution.length > 0 ? figureStats.topicDistribution.length : '0'}
             </div>
             <div className="text-xs text-muted-foreground">Topic Areas</div>
           </div>
           
           <div className="text-center p-4 bg-muted/30 rounded-lg">
             <div className="text-2xl font-bold text-primary">
-              {recentClaims.length}
+              {figureStats.recentClaims.length > 0 ? figureStats.recentClaims.length : '0'}
             </div>
             <div className="text-xs text-muted-foreground">Recent Claims</div>
           </div>
@@ -68,26 +72,30 @@ export function PersonSummary({ figure, recentClaims = [] }: PersonSummaryProps)
               Top Topic Areas
             </h4>
             <div className="space-y-2">
-              {topTopics.map(([topic, count]) => (
-                <div key={topic} className="flex items-center justify-between">
-                  <span className="text-sm" data-testid={`person-topic-${figure.id}-${topic.toLowerCase().replace(/\s+/g, '-')}`}>
-                    {topic}
+              {topTopics.length > 0 ? topTopics.map((topicStat) => (
+                <div key={topicStat.topic} className="flex items-center justify-between">
+                  <span className="text-sm" data-testid={`person-topic-${figure.id}-${topicStat.topic.toLowerCase().replace(/\s+/g, '-')}`}>
+                    {topicStat.topic}
                   </span>
                   <div className="flex items-center gap-2">
                     <div className="w-20 h-2 bg-muted rounded-full overflow-hidden">
                       <div
                         className="h-full bg-primary rounded-full"
                         style={{
-                          width: `${Math.min((count / totalClaims) * 100, 100)}%`,
+                          width: `${topicStat.percentage}%`,
                         }}
                       />
                     </div>
                     <span className="text-xs text-muted-foreground w-8 text-right">
-                      {count}
+                      {topicStat.count}
                     </span>
                   </div>
                 </div>
-              ))}
+              )) : (
+                <div className="text-sm text-muted-foreground text-center py-4">
+                  No topic data available
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -147,10 +155,12 @@ export function PersonSummary({ figure, recentClaims = [] }: PersonSummaryProps)
         )}
 
         {/* Action Button */}
-        <Button className="w-full" data-testid={`person-view-all-${figure.id}`}>
-          <User className="w-4 h-4 mr-2" />
-          View All Claims by {figure.name}
-        </Button>
+        <Link href={`/figures/${createSlug(figure.name)}`}>
+          <Button className="w-full" data-testid={`person-view-all-${figure.id}`}>
+            <User className="w-4 h-4 mr-2" />
+            View All Claims by {figure.name}
+          </Button>
+        </Link>
       </CardContent>
     </Card>
   );

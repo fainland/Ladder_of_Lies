@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Search, Moon, Sun, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,10 +7,35 @@ import { useTheme } from "@/components/ThemeProvider";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 export function Header() {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const { resolvedTheme, setTheme } = useTheme();
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Read search from URL parameters on mount
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const search = params.get('search') || '';
+    setSearchQuery(search);
+  }, [location]);
+
+  // Handle search submission
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const params = new URLSearchParams(window.location.search);
+    if (searchQuery.trim()) {
+      params.set('search', searchQuery.trim());
+    } else {
+      params.delete('search');
+    }
+    
+    // Navigate to home page with search parameters
+    const newUrl = `/${params.toString() ? '?' + params.toString() : ''}`;
+    setLocation(newUrl);
+    
+    // Dispatch custom event to trigger filter updates in other components
+    window.dispatchEvent(new CustomEvent('urlChanged', { detail: { search: searchQuery.trim() } }));
+  };
 
   const navigation = [
     { name: "Timeline", href: "/", current: location === "/" },
@@ -67,14 +92,16 @@ export function Header() {
         <div className="flex items-center space-x-3">
           {/* Search */}
           <div className="relative hidden sm:block">
-            <Input
-              type="search"
-              placeholder="Search claims..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-64 pl-3 pr-10"
-              data-testid="search-input"
-            />
+            <form onSubmit={handleSearchSubmit} className="contents">
+              <Input
+                type="search"
+                placeholder="Search claims..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-64 pl-3 pr-10"
+                data-testid="search-input"
+              />
+            </form>
             <div className="absolute right-2 top-1/2 transform -translate-y-1/2 text-muted-foreground">
               <Search className="w-4 h-4" />
             </div>
@@ -103,13 +130,15 @@ export function Header() {
               <nav className="flex flex-col space-y-4 mt-8">
                 {/* Mobile Search */}
                 <div className="sm:hidden mb-4">
-                  <Input
-                    type="search"
-                    placeholder="Search claims..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    data-testid="mobile-search-input"
-                  />
+                  <form onSubmit={handleSearchSubmit} className="contents">
+                    <Input
+                      type="search"
+                      placeholder="Search claims..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      data-testid="mobile-search-input"
+                    />
+                  </form>
                 </div>
 
                 {/* Mobile Navigation */}

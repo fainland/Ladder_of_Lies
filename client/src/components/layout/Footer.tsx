@@ -1,9 +1,12 @@
 import { Link } from "wouter";
+import { useClaims } from "@/hooks/useClaims";
+import { getLastUpdated } from "@/lib/stats";
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
-  const lastUpdated = "December 22, 2024";
-  const databaseVersion = "2.1.3";
+  const { allClaims } = useClaims();
+  const lastUpdated = getLastUpdated(allClaims || []);
+  const databaseVersion = "2.1.3"; // This can remain static as it's a version number
 
   const navigationLinks = [
     { name: "Timeline", href: "/" },
@@ -40,7 +43,7 @@ export function Footer() {
               A non-partisan database tracking verifiably false or misleading public claims and the policy actions they enabled.
             </p>
             <p className="text-xs text-muted-foreground" data-testid="footer-metadata">
-              Last updated: {lastUpdated} | Database version {databaseVersion}
+              {allClaims && allClaims.length > 0 ? `Last updated: ${lastUpdated}` : 'No data yet'} | Database version {databaseVersion}
             </p>
           </div>
 

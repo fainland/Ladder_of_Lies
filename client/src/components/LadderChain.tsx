@@ -152,7 +152,7 @@ export function LadderChain({ ladder, orientation = "vertical", compact = false 
       </div>
 
       {/* Related Claims */}
-      {!compact && ladder.relatedClaims.length > 0 && (
+      {!compact && ladder.relatedClaims && ladder.relatedClaims.length > 0 && (
         <div className="mt-8 pt-6 border-t border-border">
           <h4 className="font-medium text-sm mb-3">Related Claims</h4>
           <div className="flex flex-wrap gap-2">

@@ -14,7 +14,7 @@ import type { Figure } from "@/lib/types";
 
 export default function Figures() {
   const [searchQuery, setSearchQuery] = useState("");
-  const figures = seedData.figures as Figure[];
+  const figures = seedData.figures.map(figure => ({...figure, createdAt: null})) as Figure[];
   const { allClaims, isLoading } = useClaims();
 
   // Filter figures based on search

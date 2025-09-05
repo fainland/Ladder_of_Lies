@@ -8,6 +8,14 @@ Ladder of Lies is a fact-checking web application that tracks verifiably false o
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+### September 5, 2025 - Dynamic Statistics & Search System Implementation
+- **Dynamic Statistics System**: Implemented comprehensive runtime calculation system across all components (Home, FigureDetail, PersonSummary, LadderDetail, CaseStudies) 
+- **Search Filtering Fix**: Resolved critical URL-state synchronization bug using custom events and multiple event listeners
+- **Performance Optimizations**: Enhanced filtering performance with proper state management and null safety improvements
+- **Testing Verification**: All major functionality validated including navigation, filtering, and dynamic statistics display
+
 ## System Architecture
 
 ### Frontend Architecture
@@ -41,7 +49,8 @@ Preferred communication style: Simple, everyday language.
 - **Source Management**: Comprehensive citation system with multiple source types and verification
 - **Figure Profiles**: Individual profiles for public figures with claim statistics and topic analysis
 - **Ladder Visualization**: Step-by-step progression showing how claims lead to actions and outcomes
-- **Advanced Filtering**: Multi-dimensional search and filtering by topics, people, dates, and claim types
+- **Advanced Filtering**: Multi-dimensional search and filtering by topics, people, dates, and claim types with URL synchronization
+- **Dynamic Statistics**: All numerical data (totals, percentages, trends) computed at runtime from dataset
 - **Social Features**: Bookmarking, sharing, and tip submission functionality
 
 ## External Dependencies

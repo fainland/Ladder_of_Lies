@@ -145,7 +145,7 @@ export default function CaseStudies() {
                   <div className="flex items-center justify-between pt-4 border-t border-border">
                     <div className="flex items-center gap-4 text-xs text-muted-foreground">
                       <span>{ladder.steps.length} steps</span>
-                      <span>{ladder.relatedClaims.length} related claims</span>
+                      <span>{ladder.relatedClaims?.length || 0} related claims</span>
                     </div>
                     <Link href={`/ladder/${ladder.id}`}>
                       <Button
