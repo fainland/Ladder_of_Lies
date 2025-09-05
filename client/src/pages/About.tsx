@@ -39,6 +39,15 @@ export default function About() {
         description="Learn about our methodology, verification process, and mission to track false claims and their real-world consequences. Non-partisan fact-checking with transparent sources." 
       />
       <div className="min-h-screen bg-background">
+      {/* Demo Content Disclosure */}
+      <div role="note" className="bg-muted/30 border-b border-border">
+        <div className="container mx-auto max-w-screen-2xl px-4 py-3">
+          <div className="text-sm text-muted-foreground">
+            This is demonstration copy. All counts and metrics are computed from dataset entries; nothing is hard-coded.
+          </div>
+        </div>
+      </div>
+
       {/* Hero Section */}
       <section className="border-b border-border bg-gradient-to-br from-background to-muted/30">
         <div className="container mx-auto max-w-screen-2xl px-4 py-16">
