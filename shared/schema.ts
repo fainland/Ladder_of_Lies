@@ -5,6 +5,7 @@ import { z } from "zod";
 
 export const claims = pgTable("claims", {
   id: varchar("id").primaryKey(),
+  slug: text("slug").notNull(), // For stable URLs
   dateISO: text("date_iso").notNull(),
   person: text("person").notNull(),
   roleAtTime: text("role_at_time").notNull(),

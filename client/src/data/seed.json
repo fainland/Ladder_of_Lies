@@ -2,6 +2,8 @@
   "claims": [
     {
       "id": "trump-2024-12-15-election-fraud",
+      "slug": "trump-2024-12-15-election-fraud",
+      "slug": "trump-2024-12-15-election-fraud",
       "dateISO": "2024-12-15",
       "person": "Donald Trump",
       "roleAtTime": "President-elect",
@@ -38,6 +40,8 @@
     },
     {
       "id": "trump-2024-11-28-crime-rates",
+      "slug": "trump-2024-11-28-crime-rates",
+      "slug": "trump-2024-11-28-crime-rates",
       "dateISO": "2024-11-28",
       "person": "Donald Trump",
       "roleAtTime": "Former President",
@@ -74,6 +78,7 @@
     },
     {
       "id": "trump-2023-08-14-georgia-case",
+      "slug": "trump-2023-08-14-georgia-case",
       "dateISO": "2023-08-14",
       "person": "Donald Trump",
       "roleAtTime": "Former President",
@@ -110,6 +115,7 @@
     },
     {
       "id": "trump-2020-08-17-mail-voting",
+      "slug": "trump-2020-08-17-mail-voting",
       "dateISO": "2020-08-17",
       "person": "Donald Trump",
       "roleAtTime": "President of the United States",
@@ -151,6 +157,7 @@
     },
     {
       "id": "trump-2020-04-23-covid-disinfectant",
+      "slug": "trump-2020-04-23-covid-disinfectant",
       "dateISO": "2020-04-23",
       "person": "Donald Trump",
       "roleAtTime": "President of the United States",
@@ -187,6 +194,7 @@
     },
     {
       "id": "trump-2019-09-25-ukraine-call",
+      "slug": "trump-2019-09-25-ukraine-call",
       "dateISO": "2019-09-25",
       "person": "Donald Trump",
       "roleAtTime": "President of the United States",
@@ -225,6 +233,7 @@
   "figures": [
     {
       "id": "donald-trump",
+      "slug": "donald-trump",
       "name": "Donald Trump",
       "role": "45th President of the United States (2017-2021)",
       "summary": "45th President of the United States, businessman, and political figure. Claims tracked span presidency, post-presidency, and 2024 election period.",
@@ -247,11 +256,13 @@
   "ladders": [
     {
       "id": "mail-voting-to-election-contest",
+      "slug": "mail-voting-to-election-contest",
       "title": "Mail-In Voting Fraud → Election Contestation",
       "description": "How claims about mail-in voting fraud were used to justify contesting the 2020 election results and implementing operational changes at USPS.",
       "steps": [
         {
           "id": "step-1",
+      "slug": "step-1",
           "type": "claim",
           "title": "Mail-in voting fraud claims",
           "summary": "Repeated assertions that mail-in voting is inherently fraudulent",
@@ -260,6 +271,7 @@
         },
         {
           "id": "step-2",
+      "slug": "step-2",
           "type": "action",
           "title": "USPS operational changes",
           "summary": "Implementation of postal service changes that slowed mail delivery",
@@ -268,6 +280,7 @@
         },
         {
           "id": "step-3",
+      "slug": "step-3",
           "type": "action",
           "title": "Election result contestation",
           "summary": "Used fraud claims to justify challenging election results in multiple states",
@@ -276,6 +289,7 @@
         },
         {
           "id": "step-4",
+      "slug": "step-4",
           "type": "outcome",
           "title": "Litigation and democratic impact",
           "summary": "Multiple failed lawsuits and erosion of public confidence in elections",
@@ -287,11 +301,13 @@
     },
     {
       "id": "crime-stats-to-federal-control",
+      "slug": "crime-stats-to-federal-control",
       "title": "Crime Exaggeration → Federal Intervention",
       "description": "How inflated crime statistics were used to justify federal control over local policing and urban policy decisions.",
       "steps": [
         {
           "id": "step-1",
+      "slug": "step-1",
           "type": "claim",
           "title": "Exaggerated crime statistics",
           "summary": "Claims of 400% crime increases in major cities",
@@ -300,6 +316,7 @@
         },
         {
           "id": "step-2",
+      "slug": "step-2",
           "type": "action",
           "title": "Federal oversight proposals",
           "summary": "Proposed federal intervention in local police departments",
@@ -308,6 +325,7 @@
         },
         {
           "id": "step-3",
+      "slug": "step-3",
           "type": "outcome",
           "title": "Policy influence",
           "summary": "Influenced federal funding decisions and local policy discussions",
