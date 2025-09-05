@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ArrowRight, TrendingUp } from "lucide-react";
 import { useLocation } from "wouter";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +21,7 @@ export default function Home() {
   const isMobile = useIsMobile();
   const [location] = useLocation();
   const [selectedSourceClaimId, setSelectedSourceClaimId] = useState<string | null>(null);
+  const parentRef = useRef<HTMLDivElement>(null);
   
   // Initialize filters
   const [filters, setFilters] = useState<FilterState>({
@@ -109,6 +111,24 @@ export default function Home() {
     : null;
 
   const hasActiveFilters = filters.search || filters.topics.length > 0 || filters.person || filters.timeRange !== "all";
+
+  // Flatten claims for virtualization while preserving year information
+  const flattenedClaims = Object.entries(claimsByYear)
+    .sort(([a], [b]) => parseInt(b) - parseInt(a))
+    .flatMap(([year, yearClaims]) => [
+      { type: 'year', year, id: `year-${year}` },
+      ...yearClaims.map(claim => ({ type: 'claim', claim, id: claim.id }))
+    ]);
+
+  // Set up virtualizer
+  const rowVirtualizer = useVirtualizer({
+    count: flattenedClaims.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: (index) => {
+      const item = flattenedClaims[index];
+      return item?.type === 'year' ? 120 : 280; // Year markers are smaller than claim cards
+    },
+  });
 
   if (isLoading) return <LoadingState />;
   if (error) return <ErrorState onRetry={() => window.location.reload()} />;
@@ -224,34 +244,57 @@ export default function Home() {
             {totalCount === 0 ? (
               <NoClaimsFound onClearFilters={clearFilters} />
             ) : (
-              <div className="space-y-8">
-                {Object.entries(claimsByYear)
-                  .sort(([a], [b]) => parseInt(b) - parseInt(a))
-                  .map(([year, yearClaims]) => (
-                    <div key={year}>
-                      {/* Year Marker */}
-                      <div className="sticky top-24 z-10 bg-background/80 backdrop-blur-sm border-b border-border mb-8">
-                        <div className="py-3">
-                          <h3 className="font-headline font-bold text-lg tracking-wide uppercase" data-testid={`year-marker-${year}`}>
-                            {year}
-                          </h3>
+              <div ref={parentRef} className="h-[70vh] overflow-auto">
+                <div style={{ height: rowVirtualizer.getTotalSize(), position: 'relative' }}>
+                  {rowVirtualizer.getVirtualItems().map((virtualItem) => {
+                    const item = flattenedClaims[virtualItem.index];
+                    
+                    if (item.type === 'year') {
+                      return (
+                        <div
+                          key={item.id}
+                          style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            width: '100%',
+                            transform: `translateY(${virtualItem.start}px)`,
+                          }}
+                        >
+                          {/* Year Marker */}
+                          <div className="sticky top-24 z-10 bg-background/80 backdrop-blur-sm border-b border-border mb-8">
+                            <div className="py-3">
+                              <h3 className="font-headline font-bold text-lg tracking-wide uppercase" data-testid={`year-marker-${item.year}`}>
+                                {item.year}
+                              </h3>
+                            </div>
+                          </div>
                         </div>
+                      );
+                    }
+                    
+                    return (
+                      <div
+                        key={item.id}
+                        style={{
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
+                          width: '100%',
+                          transform: `translateY(${virtualItem.start}px)`,
+                        }}
+                        className="pb-6"
+                      >
+                        <ClaimCard
+                          claim={item.claim}
+                          onOpenSourceModal={handleOpenSourceModal}
+                        />
                       </div>
-
-                      {/* Claims for this year */}
-                      <div className="space-y-6">
-                        {yearClaims.map((claim) => (
-                          <ClaimCard
-                            key={claim.id}
-                            claim={claim}
-                            onOpenSourceModal={handleOpenSourceModal}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-
-                {/* Load More placeholder */}
+                    );
+                  })}
+                </div>
+                
+                {/* Load More placeholder - outside virtualized container */}
                 <div className="text-center mt-12">
                   <Button variant="outline" className="px-6 py-3" data-testid="load-more-button">
                     Load More Claims
