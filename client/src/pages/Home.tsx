@@ -116,8 +116,8 @@ export default function Home() {
   const flattenedClaims = Object.entries(claimsByYear)
     .sort(([a], [b]) => parseInt(b) - parseInt(a))
     .flatMap(([year, yearClaims]) => [
-      { type: 'year', year, id: `year-${year}` },
-      ...yearClaims.map(claim => ({ type: 'claim', claim, id: claim.id }))
+      { type: 'year' as const, year, id: `year-${year}` },
+      ...yearClaims.map(claim => ({ type: 'claim' as const, claim, id: claim.id }))
     ]);
 
   // Set up virtualizer

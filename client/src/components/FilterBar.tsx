@@ -52,25 +52,34 @@ export function FilterBar({ filters, onFiltersChange, availableTopics, available
       {/* Search - Mobile only in filters */}
       {isMobile && (
         <div>
-          <label className="block text-sm font-medium mb-2">Search</label>
+          <label htmlFor="mobile-search" className="block text-sm font-medium mb-2">
+            Search
+          </label>
           <div className="relative">
             <Input
+              id="mobile-search"
               type="search"
               placeholder="Search claims..."
               value={filters.search}
               onChange={(e) => handleSearchChange(e.target.value)}
               className="pl-10"
               data-testid="mobile-filter-search"
+              aria-describedby="mobile-search-help"
             />
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+          </div>
+          <div id="mobile-search-help" className="sr-only">
+            Type to search through claims by text, person, or topic
           </div>
         </div>
       )}
 
       {/* Topics */}
       <div>
-        <label className="block text-sm font-medium mb-2">Topics</label>
-        <div className="flex flex-wrap gap-2">
+        <div className="block text-sm font-medium mb-2" id="topics-label">
+          Topics
+        </div>
+        <div className="flex flex-wrap gap-2" role="group" aria-labelledby="topics-label" aria-describedby="topics-help">
           {availableTopics.map((topic) => (
             <Button
               key={topic}
@@ -79,18 +88,25 @@ export function FilterBar({ filters, onFiltersChange, availableTopics, available
               onClick={() => handleTopicToggle(topic)}
               className="text-xs"
               data-testid={`filter-topic-${topic.toLowerCase().replace(/\s+/g, '-')}`}
+              aria-pressed={filters.topics.includes(topic)}
+              role="button"
             >
               {topic}
             </Button>
           ))}
         </div>
+        <div id="topics-help" className="sr-only">
+          Select one or more topics to filter claims. Selected topics will be highlighted.
+        </div>
       </div>
 
       {/* Person */}
       <div>
-        <label className="block text-sm font-medium mb-2">Person</label>
+        <label htmlFor="person-select" className="block text-sm font-medium mb-2">
+          Person
+        </label>
         <Select value={filters.person || "all"} onValueChange={handlePersonChange}>
-          <SelectTrigger data-testid="filter-person-select">
+          <SelectTrigger id="person-select" data-testid="filter-person-select" aria-describedby="person-help">
             <SelectValue placeholder="All Figures" />
           </SelectTrigger>
           <SelectContent>
@@ -102,13 +118,18 @@ export function FilterBar({ filters, onFiltersChange, availableTopics, available
             ))}
           </SelectContent>
         </Select>
+        <div id="person-help" className="sr-only">
+          Filter claims by the person who made them
+        </div>
       </div>
 
       {/* Time Range */}
       <div>
-        <label className="block text-sm font-medium mb-2">Time Range</label>
+        <label htmlFor="timerange-select" className="block text-sm font-medium mb-2">
+          Time Range
+        </label>
         <Select value={filters.timeRange} onValueChange={handleTimeRangeChange}>
-          <SelectTrigger data-testid="filter-timerange-select">
+          <SelectTrigger id="timerange-select" data-testid="filter-timerange-select" aria-describedby="timerange-help">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -119,13 +140,18 @@ export function FilterBar({ filters, onFiltersChange, availableTopics, available
             <SelectItem value="2020-2024">2020-2024</SelectItem>
           </SelectContent>
         </Select>
+        <div id="timerange-help" className="sr-only">
+          Filter claims by when they were made
+        </div>
       </div>
 
       {/* Sort */}
       <div>
-        <label className="block text-sm font-medium mb-2">Sort By</label>
+        <label htmlFor="sort-select" className="block text-sm font-medium mb-2">
+          Sort By
+        </label>
         <Select value={filters.sortBy} onValueChange={handleSortChange}>
-          <SelectTrigger data-testid="filter-sort-select">
+          <SelectTrigger id="sort-select" data-testid="filter-sort-select" aria-describedby="sort-help">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -134,6 +160,9 @@ export function FilterBar({ filters, onFiltersChange, availableTopics, available
             <SelectItem value="impact">Impact Level</SelectItem>
           </SelectContent>
         </Select>
+        <div id="sort-help" className="sr-only">
+          Choose how to order the claims in the timeline
+        </div>
       </div>
 
       {/* Clear Filters */}
@@ -143,10 +172,16 @@ export function FilterBar({ filters, onFiltersChange, availableTopics, available
           onClick={clearFilters}
           className="w-full"
           data-testid="clear-filters-button"
+          aria-describedby="clear-filters-help"
         >
-          <X className="w-4 h-4 mr-2" />
+          <X className="w-4 h-4 mr-2" aria-hidden="true" />
           Clear Filters
         </Button>
+      )}
+      {hasActiveFilters && (
+        <div id="clear-filters-help" className="sr-only">
+          Remove all active filters and show all claims
+        </div>
       )}
     </div>
   );
@@ -156,32 +191,44 @@ export function FilterBar({ filters, onFiltersChange, availableTopics, available
       <div className="mb-6">
         {/* Active filters display */}
         {hasActiveFilters && (
-          <div className="flex flex-wrap gap-2 mb-4">
+          <div className="flex flex-wrap gap-2 mb-4" role="group" aria-label="Active filters">
             {filters.search && (
               <Badge variant="secondary" className="flex items-center gap-1" data-testid="active-filter-search">
                 Search: {filters.search}
-                <X
-                  className="w-3 h-3 cursor-pointer"
+                <button
+                  className="ml-1 hover:bg-muted/50 rounded-sm p-0.5"
                   onClick={() => handleSearchChange("")}
-                />
+                  aria-label={`Remove search filter: ${filters.search}`}
+                  type="button"
+                >
+                  <X className="w-3 h-3" aria-hidden="true" />
+                </button>
               </Badge>
             )}
             {filters.topics.map((topic) => (
               <Badge key={topic} variant="secondary" className="flex items-center gap-1" data-testid={`active-filter-topic-${topic.toLowerCase().replace(/\s+/g, '-')}`}>
                 {topic}
-                <X
-                  className="w-3 h-3 cursor-pointer"
+                <button
+                  className="ml-1 hover:bg-muted/50 rounded-sm p-0.5"
                   onClick={() => handleTopicToggle(topic)}
-                />
+                  aria-label={`Remove topic filter: ${topic}`}
+                  type="button"
+                >
+                  <X className="w-3 h-3" aria-hidden="true" />
+                </button>
               </Badge>
             ))}
             {filters.person && (
               <Badge variant="secondary" className="flex items-center gap-1" data-testid="active-filter-person">
                 {filters.person}
-                <X
-                  className="w-3 h-3 cursor-pointer"
+                <button
+                  className="ml-1 hover:bg-muted/50 rounded-sm p-0.5"
                   onClick={() => handlePersonChange("all")}
-                />
+                  aria-label={`Remove person filter: ${filters.person}`}
+                  type="button"
+                >
+                  <X className="w-3 h-3" aria-hidden="true" />
+                </button>
               </Badge>
             )}
           </div>
@@ -190,16 +237,24 @@ export function FilterBar({ filters, onFiltersChange, availableTopics, available
         {/* Mobile filter sheet */}
         <Sheet open={isFiltersOpen} onOpenChange={setIsFiltersOpen}>
           <SheetTrigger asChild>
-            <Button variant="outline" className="w-full" data-testid="mobile-filters-trigger">
-              <SlidersHorizontal className="w-4 h-4 mr-2" />
+            <Button 
+              variant="outline" 
+              className="w-full" 
+              data-testid="mobile-filters-trigger"
+              aria-describedby="mobile-filters-help"
+            >
+              <SlidersHorizontal className="w-4 h-4 mr-2" aria-hidden="true" />
               Filters
               {hasActiveFilters && (
-                <Badge variant="secondary" className="ml-2">
+                <Badge variant="secondary" className="ml-2" aria-label={`${filters.topics.length + (filters.search ? 1 : 0) + (filters.person ? 1 : 0)} active filters`}>
                   {filters.topics.length + (filters.search ? 1 : 0) + (filters.person ? 1 : 0)}
                 </Badge>
               )}
             </Button>
           </SheetTrigger>
+          <div id="mobile-filters-help" className="sr-only">
+            Open filter panel to refine the claims shown in the timeline
+          </div>
           <SheetContent side="bottom" className="h-[90vh]">
             <SheetHeader>
               <SheetTitle>Filter Claims</SheetTitle>
