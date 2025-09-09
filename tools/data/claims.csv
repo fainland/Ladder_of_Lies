@@ -1,0 +1,2 @@
+id,slug,dateISO,person,roleAtTime,location,claimText,topicTags|semicolon_separated,tier,rebuttalSummary,rebuttalSources|json_array,contextSummary,relatedActions|json_array,media|json_array
+
